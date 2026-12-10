@@ -24,6 +24,7 @@ assets/projects/<project>/    Project images: card cover and screens
 bubblymerge/                  BubblyMerge game: support page (App Store / Google Play support URL)
 bubblymerge/privacy/          BubblyMerge privacy policy, EN/ES (?lang=es opens it in Spanish)
 assets/projects/bubblymerge/  Game icon for the support page
+app-ads.txt                   AdMob seller declaration for BubblyMerge (must stay at the site root)
 CNAME                         Custom domain for GitHub Pages
 ```
 

@@ -21,6 +21,9 @@ assets/elserch-logo.svg       Logo mark — also the favicon
 assets/og-image.png           Link-preview image (1200×630) for LinkedIn, WhatsApp, Slack…
 assets/fonts/                 Self-hosted fonts (SIL OFL): Inter Tight (headings), Geist Mono (labels), Caveat (tour)
 assets/projects/<project>/    Project images: card cover and screens
+bubblymerge/                  BubblyMerge game: support page (App Store / Google Play support URL)
+bubblymerge/privacy/          BubblyMerge privacy policy, EN/ES (?lang=es opens it in Spanish)
+assets/projects/bubblymerge/  Game icon for the support page
 CNAME                         Custom domain for GitHub Pages
 ```
 

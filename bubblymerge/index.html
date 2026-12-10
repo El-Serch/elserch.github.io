@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="BubblyMerge · Support" data-title-es="BubblyMerge · Soporte">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="BubblyMerge, a casual shoot-and-merge game: support and contact.">
+    <script>
+        if (window.top !== window.self) {
+            document.documentElement.style.display = 'none';
+            try { window.top.location.replace(window.location.href); } catch (e) {}
+        }
+        // Same theme and language as the rest of the site; ?lang=es / ?lang=en wins (for store links)
+        (function () {
+            var root = document.documentElement;
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
+                var q = (location.search.match(/[?&]lang=(en|es)/) || [])[1];
+                var l = q || localStorage.getItem('lang');
+                if (l !== 'en' && l !== 'es') l = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+                root.lang = l;
+            } catch (e) {}
+            document.title = root.getAttribute('data-title-' + root.lang);
+        })();
+        function setLang(l) {
+            var root = document.documentElement; root.lang = l;
+            try { localStorage.setItem('lang', l); } catch (e) {}
+            document.title = root.getAttribute('data-title-' + l);
+        }
+    </script>
+    <title>BubblyMerge · Support</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/elserch-logo.svg">
+    <style>
+        @font-face { font-family: 'Inter Tight'; font-weight: 400; font-display: swap; src: url('/assets/fonts/inter-tight-400.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter Tight'; font-weight: 600; font-display: swap; src: url('/assets/fonts/inter-tight-600.woff2') format('woff2'); }
+        @font-face { font-family: 'Geist Mono'; font-weight: 500; font-display: swap; src: url('/assets/fonts/geist-mono-500.woff2') format('woff2'); }
+        :root { --brand: #e456ad; --ink: #0b0b0b; --muted: #5e5e5e; --bg: #f3f3f1; --card: #ffffff; --line: #e2e2de; --select: #2f6bff; }
+        :root[data-theme="dark"] { --ink: #f6f6f6; --muted: #a3a3a3; --bg: #0d0d0d; --card: #151517; --line: #26262a; --select: #5b8cff; }
+        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f6f6f6; --muted: #a3a3a3; --bg: #0d0d0d; --card: #151517; --line: #26262a; --select: #5b8cff; } }
+        [lang="en"] [lang="es"], [lang="es"] [lang="en"] { display: none; }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: var(--bg); color: var(--ink); font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 1.6; padding: 32px 16px 64px; }
+        main { max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; }
+        @media (max-width: 560px) { main { padding: 28px 20px; } }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+        .crumb { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: var(--muted); text-decoration: none; }
+        .crumb:hover { color: var(--ink); }
+        .lang { display: flex; gap: 4px; }
+        .lang button { font: 500 13px 'Geist Mono', ui-monospace, monospace; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; min-height: 32px; cursor: pointer; }
+        [lang="en"] .lang [data-l="en"], [lang="es"] .lang [data-l="es"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .lang button:focus-visible, a:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+        h1 { font-weight: 600; font-size: 32px; line-height: 1.15; margin-bottom: 8px; }
+        h2 { font-weight: 600; font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+        p, ul { margin-bottom: 12px; }
+        ul { padding-left: 1.2em; }
+        li { margin-bottom: 6px; }
+        a { color: var(--ink); text-decoration-color: var(--brand); text-underline-offset: 3px; }
+        .meta { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+        .short { background: var(--bg); border-radius: 14px; padding: 16px 18px; margin: 20px 0 8px; }
+        .app { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+        .app img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+        footer { max-width: 720px; margin: 20px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
+        footer a { color: var(--muted); }
+    </style>
+</head>
+<body>
+<main>
+    <div class="top">
+        <a class="crumb" href="/">← elserch.com</a>
+        <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" onclick="setLang('en')">EN</button><button type="button" data-l="es" onclick="setLang('es')">ES</button></div>
+    </div>
+    <div class="app">
+        <img src="/assets/projects/bubblymerge/icon.png" alt="" width="88" height="88">
+        <div>
+            <h1>BubblyMerge</h1>
+            <p class="meta"><span lang="en">Shoot &amp; merge · iPhone and Android</span><span lang="es">Dispara y fusiona · iPhone y Android</span></p>
+        </div>
+    </div>
+    <p><span lang="en">A casual game where jelly bubbles float to the ceiling and equal numbers merge: 2 + 2 = 4, all the way to 2048 and beyond. Ads only appear between games, and one small purchase removes them forever.</span><span lang="es">Un juego casual donde burbujas de gelatina flotan hacia el techo y los números iguales se fusionan: 2 + 2 = 4, hasta 2048 y más allá. Los anuncios solo aparecen entre partidas, y una sola compra pequeña los quita para siempre.</span></p>
+
+    <h2><span lang="en">Support</span><span lang="es">Soporte</span></h2>
+    <p><span lang="en">Questions, bugs or ideas? Write to <a href="mailto:soy@elserch.com?subject=BubblyMerge">soy@elserch.com</a> and include your phone model if something isn't working.</span><span lang="es">¿Dudas, errores o ideas? Escribe a <a href="mailto:soy@elserch.com?subject=BubblyMerge">soy@elserch.com</a> e incluye el modelo de tu teléfono si algo no funciona.</span></p>
+
+    <h2><span lang="en">Restore the ad-free purchase</span><span lang="es">Restaurar la compra sin anuncios</span></h2>
+    <p><span lang="en">On a new phone, or after reinstalling: tap the pause button (top right) and then <strong>Restore purchase</strong>. Use the same Apple or Google account you bought it with.</span><span lang="es">En un teléfono nuevo o después de reinstalar: toca el botón de pausa (arriba a la derecha) y luego <strong>Restaurar compra</strong>. Usa la misma cuenta de Apple o Google con la que compraste.</span></p>
+
+    <h2><span lang="en">Privacy</span><span lang="es">Privacidad</span></h2>
+    <p><span lang="en">The game needs no account and I don't collect your data. Read the <a href="/bubblymerge/privacy/">privacy policy</a>.</span><span lang="es">El juego no necesita cuenta y yo no recopilo tus datos. Lee el <a href="/bubblymerge/privacy/">aviso de privacidad</a>.</span></p>
+</main>
+<footer><a href="/">elserch.com</a> · <a href="mailto:soy@elserch.com">soy@elserch.com</a></footer>
+</body>
+</html>

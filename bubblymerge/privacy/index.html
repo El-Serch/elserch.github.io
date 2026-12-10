@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="BubblyMerge · Privacy Policy" data-title-es="BubblyMerge · Aviso de privacidad">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Privacy policy for the BubblyMerge game.">
+    <script>
+        if (window.top !== window.self) {
+            document.documentElement.style.display = 'none';
+            try { window.top.location.replace(window.location.href); } catch (e) {}
+        }
+        // Same theme and language as the rest of the site; ?lang=es / ?lang=en wins (for store links)
+        (function () {
+            var root = document.documentElement;
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
+                var q = (location.search.match(/[?&]lang=(en|es)/) || [])[1];
+                var l = q || localStorage.getItem('lang');
+                if (l !== 'en' && l !== 'es') l = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+                root.lang = l;
+            } catch (e) {}
+            document.title = root.getAttribute('data-title-' + root.lang);
+        })();
+        function setLang(l) {
+            var root = document.documentElement; root.lang = l;
+            try { localStorage.setItem('lang', l); } catch (e) {}
+            document.title = root.getAttribute('data-title-' + l);
+        }
+    </script>
+    <title>BubblyMerge · Privacy Policy</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/elserch-logo.svg">
+    <style>
+        @font-face { font-family: 'Inter Tight'; font-weight: 400; font-display: swap; src: url('/assets/fonts/inter-tight-400.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter Tight'; font-weight: 600; font-display: swap; src: url('/assets/fonts/inter-tight-600.woff2') format('woff2'); }
+        @font-face { font-family: 'Geist Mono'; font-weight: 500; font-display: swap; src: url('/assets/fonts/geist-mono-500.woff2') format('woff2'); }
+        :root { --brand: #e456ad; --ink: #0b0b0b; --muted: #5e5e5e; --bg: #f3f3f1; --card: #ffffff; --line: #e2e2de; --select: #2f6bff; }
+        :root[data-theme="dark"] { --ink: #f6f6f6; --muted: #a3a3a3; --bg: #0d0d0d; --card: #151517; --line: #26262a; --select: #5b8cff; }
+        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f6f6f6; --muted: #a3a3a3; --bg: #0d0d0d; --card: #151517; --line: #26262a; --select: #5b8cff; } }
+        [lang="en"] [lang="es"], [lang="es"] [lang="en"] { display: none; }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: var(--bg); color: var(--ink); font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 17px; line-height: 1.6; padding: 32px 16px 64px; }
+        main { max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; }
+        @media (max-width: 560px) { main { padding: 28px 20px; } }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+        .crumb { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: var(--muted); text-decoration: none; }
+        .crumb:hover { color: var(--ink); }
+        .lang { display: flex; gap: 4px; }
+        .lang button { font: 500 13px 'Geist Mono', ui-monospace, monospace; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; min-height: 32px; cursor: pointer; }
+        [lang="en"] .lang [data-l="en"], [lang="es"] .lang [data-l="es"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .lang button:focus-visible, a:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+        h1 { font-weight: 600; font-size: 32px; line-height: 1.15; margin-bottom: 8px; }
+        h2 { font-weight: 600; font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+        p, ul { margin-bottom: 12px; }
+        ul { padding-left: 1.2em; }
+        li { margin-bottom: 6px; }
+        a { color: var(--ink); text-decoration-color: var(--brand); text-underline-offset: 3px; }
+        .meta { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+        .short { background: var(--bg); border-radius: 14px; padding: 16px 18px; margin: 20px 0 8px; }
+        .app { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+        .app img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+        footer { max-width: 720px; margin: 20px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
+        footer a { color: var(--muted); }
+    </style>
+</head>
+<body>
+<main>
+    <div class="top">
+        <a class="crumb" href="/bubblymerge/">← BubblyMerge</a>
+        <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" onclick="setLang('en')">EN</button><button type="button" data-l="es" onclick="setLang('es')">ES</button></div>
+    </div>
+    <h1><span lang="en">BubblyMerge — Privacy Policy</span><span lang="es">BubblyMerge — Aviso de privacidad</span></h1>
+    <p class="meta"><span lang="en">Effective date: December 9, 2026</span><span lang="es">Fecha de entrada en vigor: 9 de diciembre de 2026</span></p>
+
+    <p><span lang="en">BubblyMerge is a casual game made by Sergio Francisco Inurreta González, an independent developer in Mexico City, Mexico. Contact: <a href="mailto:soy@elserch.com">soy@elserch.com</a>.</span><span lang="es">BubblyMerge es un juego casual hecho por Sergio Francisco Inurreta González, desarrollador independiente en la Ciudad de México, México, responsable de este aviso. Contacto: <a href="mailto:soy@elserch.com">soy@elserch.com</a>.</span></p>
+
+    <div class="short"><span lang="en"><strong>Short version:</strong> I don't collect, store or sell your personal data. I don't run any servers. The game works without an account and without internet.</span><span lang="es"><strong>En corto:</strong> no recopilo, guardo ni vendo tus datos personales. No tengo servidores. El juego funciona sin cuenta y sin internet.</span></div>
+
+    <h2><span lang="en">1. Data stored on your device</span><span lang="es">1. Datos guardados en tu dispositivo</span></h2>
+    <p><span lang="en">Your best scores, achievements, settings (language, sound, music, vibration, difficulty, tilt assist) and whether you removed ads are saved only on your phone. I can't see them. Deleting the app deletes them.</span><span lang="es">Tus récords, logros, ajustes (idioma, sonido, música, vibración, dificultad, asistencia por inclinación) y si quitaste los anuncios se guardan solo en tu teléfono. Yo no puedo verlos. Si borras la app, se borran.</span></p>
+
+    <h2><span lang="en">2. Ads (Google AdMob)</span><span lang="es">2. Anuncios (Google AdMob)</span></h2>
+    <p><span lang="en">If you haven't removed ads, one ad may appear between games. Ads are served by Google AdMob, which may collect your device's advertising identifier, IP address, approximate location derived from it, and information about ad interactions, to show ads, measure them and prevent fraud.</span><span lang="es">Si no has quitado los anuncios, puede aparecer uno entre partidas. Los muestra Google AdMob, que puede recopilar el identificador de publicidad de tu dispositivo, tu dirección IP, la ubicación aproximada que se deriva de ella e información sobre tu interacción con los anuncios, para mostrarlos, medirlos y prevenir fraudes.</span></p>
+    <ul>
+        <li><span lang="en">On iPhone, the game asks for permission to track. If you say no, ads are not personalized.</span><span lang="es">En iPhone, el juego te pide permiso para rastrear. Si dices que no, los anuncios no se personalizan.</span></li>
+        <li><span lang="en">In the European Economic Area, the UK and Switzerland, a consent form lets you choose before any personalized ads are shown. You can change your choice from the game's pause menu (Privacy options).</span><span lang="es">En el Espacio Económico Europeo, Reino Unido y Suiza, un formulario de consentimiento te deja elegir antes de mostrar anuncios personalizados. Puedes cambiar tu elección desde el menú de pausa del juego (Opciones de privacidad).</span></li>
+    </ul>
+    <p><span lang="en">How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></span><span lang="es">Cómo usa Google estos datos: <a href="https://policies.google.com/technologies/partner-sites?hl=es">policies.google.com/technologies/partner-sites</a></span></p>
+
+    <h2><span lang="en">3. Remove-ads purchase (RevenueCat)</span><span lang="es">3. Compra para quitar anuncios (RevenueCat)</span></h2>
+    <p><span lang="en">The purchase is processed by Apple or Google; I never see your payment details. To confirm and restore it, the game uses RevenueCat, which receives an anonymous app user ID and the purchase receipt. RevenueCat's privacy policy: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></span><span lang="es">La compra la procesa Apple o Google; yo nunca veo tus datos de pago. Para confirmarla y restaurarla, el juego usa RevenueCat, que recibe un identificador anónimo de usuario de la app y el comprobante de compra. Aviso de privacidad de RevenueCat: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></span></p>
+
+    <h2><span lang="en">4. Leaderboards and achievements (Game Center / Google Play Games)</span><span lang="es">4. Clasificaciones y logros (Game Center / Google Play Juegos)</span></h2>
+    <p><span lang="en">If you're signed in to Game Center (iPhone) or Google Play Games (Android), your scores and achievements are sent there and shown with your player name. Apple and Google handle that data under their own privacy policies.</span><span lang="es">Si tienes sesión en Game Center (iPhone) o Google Play Juegos (Android), tus puntuaciones y logros se envían ahí y se muestran con tu nombre de jugador. Apple y Google tratan esos datos según sus propios avisos de privacidad.</span></p>
+
+    <h2><span lang="en">5. Children</span><span lang="es">5. Menores</span></h2>
+    <p><span lang="en">BubblyMerge is suitable for all ages but is not directed at children under 13, and I don't knowingly collect data from them.</span><span lang="es">BubblyMerge es apto para todas las edades, pero no está dirigido a menores de 13 años y no recopilo datos de ellos a sabiendas.</span></p>
+
+    <h2><span lang="en">6. Your rights</span><span lang="es">6. Tus derechos (ARCO)</span></h2>
+    <p><span lang="en">Because I don't hold your data, there is nothing for me to access, correct or delete. For data held by Google, RevenueCat, Apple or Google Play Games, use their privacy tools linked above. Questions: <a href="mailto:soy@elserch.com">soy@elserch.com</a>.</span><span lang="es">Como no tengo tus datos, no hay nada que pueda darte acceso, rectificar, cancelar u oponerte. Para los datos que tienen Google, RevenueCat, Apple o Google Play Juegos, usa sus herramientas de privacidad enlazadas arriba. Dudas: <a href="mailto:soy@elserch.com">soy@elserch.com</a>.</span></p>
+
+    <h2><span lang="en">7. Changes</span><span lang="es">7. Cambios</span></h2>
+    <p><span lang="en">If this policy changes, the new version will be posted at this address with a new effective date.</span><span lang="es">Si este aviso cambia, la nueva versión se publicará en esta misma dirección con una nueva fecha de entrada en vigor.</span></p>
+</main>
+<footer><a href="/">elserch.com</a> · <a href="mailto:soy@elserch.com">soy@elserch.com</a></footer>
+</body>
+</html>
